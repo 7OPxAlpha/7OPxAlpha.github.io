@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="html,css,網頁,JS,javascript">
+    <meta name="description" content="Here is my page.">
+    <meta name="author" content="Borden">
+    <title>Bootstrap demo</title>
+    <!--bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!--google font字型-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+    <!-- 載入自己的 CSS 檔 -->
+    <link rel="stylesheet" href="style01.css">
+    <!--icon-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <!--載入bootstrap的navbar導覽列-->
+    <header>
+      <div class="box-container">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-glass">
+  <div class="container-fluid">
+    <a class="navbar-brand " href="https://www.google.com.tw" style="font-size:35px">星野 NOCTURNE</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#" style="padding-left: 50px;font-size:20px">主頁</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://www.google.com.tw" target="_blank" style="padding-left: 30px;font-size:20px">最新消息</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"style="padding-left: 30px;font-size:20px">
+            景觀導覽
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://www.google.com.tw">冰島藍冰洞</a></li>
+            <li><a class="dropdown-item" href="https://www.google.com.tw">羚羊峽谷</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.google.com.tw">探索更多</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link"style="padding-left: 30px;font-size:20px">關於我們</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-dark btn-dark text-white" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+      </div>
+    </header>
+    <!--主要內容區塊-->
+    <section id="intro">
+        <div class="container">
+            <div class="col-12 col-md-5">
+                <h1 class="display-4 text-white fw-medium mt-4 mb-3 " style="padding: 10px 0px 0px -50px;">偉大的成就，來<br>源於豐富的探索</h1>
+                <p class="lead text-light mt-3 pt-4">山川壯麗、宇宙浩瀚，人類的每一步都使我們<br><br>更加了解這個多彩多姿的世界，讓我們共同領<br><br>略這屬於全人類的珍貴寶藏。</p>
+                <a href="https://www.google.com.tw" class="btn btn-outline-light text-white rounded-2 mt-2  ">開啟旅程</a>
+            </div>
+        </div>
+    </section>
+    <section id="second">
+      <div class="fade-top"></div>
+      <div class="container">
+        <div class="row justify-content-center">
+         <div class="col-md-10">
+          <h3 class="text-center">
+            <span class="title-chip">大自然的鬼斧神工</span>
+          </h3>
+          <div class="row justify-content-around align-items-center">
+            <div class="col-md-10 self">
+              <div class="photo-frame">
+               <img src="../1207/img/12.13.01.jpg" class="img-fluid d-block mx-auto hero-img" alt="">
+              </div> 
+            </div>
+            <div class="col-md-10">
+             <div class="info-card">
+              <div class="place-kicker">冰島 · 冰河湖</div>
+
+               <h2 class="place-title">
+                傑古沙龍冰河湖 
+                <span class="place-en">Jökulsárlón</span>
+              </h2>
+
+               <h3 class="section-title">景點特色與成因</h3>
+
+               <ul class="feature-list">
+                <li>冰川潟湖：由冰川（Vatnajökull）融化斷裂，形成冰山漂浮其中，最終流入大海。</li>
+                <li>鑽石沙灘（Diamond Beach）：湖中冰塊隨海浪沖上對面的黑色沙灘，在陽光下閃耀如鑽石。</li>
+                <li>冰的色彩：冰塊呈現藍、白、透明，混有火山灰的則呈黑色。</li>
+                <li>生態豐富：常有海豹出沒，是觀鳥和攝影天堂。</li>
+               </ul>
+             </div>
+            </div>
+          </div>
+         </div> 
+        </div>
+      </div>
+    </section>
+     <section id="latest">
+      <div class="container">
+        <div class="row text-center">
+          <h3>更多介紹</h3>
+          <div class="col-md-6 text-center">
+            <div class="outer">
+              <a href="#">
+                <div class="upper">
+                  <img src="../1207/img/12.14.01.jpg" height="300" alt="">
+                  <div class="innertext">
+                    <span class="text-light fw-semibold">優惠限時中</span>
+                  </div>
+                </div>
+              </a>
+              <div class="lower">
+                <h3 >地理與成因</h3>
+                <p><i class="fas fa-map-marker-alt me-2 ">位置: 冰島東南部，瓦特納冰川 (Vatnajökull) 南端入海口處。</i></p>
+                <br>
+                <p><i class="fa-solid fa-cloud">形成: 冰川前端崩解後，融水積聚而成，面積持續擴大，是冰島第二深湖。</i></p>
+                <br>
+                <p><i class="fa-solid fa-water">連結: 湖水透過短河道流入北大西洋，冰塊被沖刷至對面的黑沙灘。 </i></p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 text-center">
+            <div class="outer">
+              <a href="#">
+                <div class="upper">
+                  <img src="../1207/img/12.14.02.jpg" height="300" alt="">
+                  <div class="innertext">
+                    <span class="text-white fw-semibold">優惠限時中</span>
+                  </div>
+                </div>
+              </a>
+              <div class="lower">
+                <h3 >遊覽體驗</h3>
+                <p><i class="fa-solid fa-magnifying-glass">活動: 夏季可參加兩棲船或 Zodiac 船遊湖，近距離欣賞冰山，<br><br>可能見到海豹；冬季則可探索藍冰洞。</i></p>
+                <p><i class="fa-solid fa-snowflake">季節: 四季皆美，夏季日照長，冬季有極光和藍冰洞，但遊船只到秋季。</i></p>
+                <br>
+                <p><i class="fa-solid fa-video">電影取景地: 曾是《古墓奇兵》、《蝙蝠俠：開戰時刻》等電影的取景地。  </i></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+     </section>
+     <section id="email">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 offset-md-2 text-center">
+            <h3 class="mt-4"><span style="background-color: rgba(78, 232, 232, 0.792) "> 星野NOCTURNE</span></h3>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 offset-md-2 text-center">
+            <p>關注星野NOCTURNE，帶你領略世界的美景風光</p>
+            <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="請輸入電子郵件" aria-label="Recipient’s username" aria-describedby="basic-addon2">
+            <span class="input-group-text" id="basic-addon2">@example.com</span>
+          </div>
+            <a class="btn btn-dark text-white btn-lg mt-4" href="#" role="button">關注我們</a>
+          </div>
+        </div>
+      </div>
+     </section>
+    <footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5">
+        <p class="footer-brand">
+          邁開腳步、點亮視野<br>
+          <span class="brand-name">星野 NOCTURNE</span><br>
+          <span class="brand-slogan">陪你感受世界的給予的震撼</span>
+        </p>
+      </div>
+
+      <div class="col-md-4">
+        <h4>網站地圖</h4>
+        <ul>
+          <li><a href="#">首頁</a></li>
+          <li><a href="#">最新消息</a></li>
+          <li><a href="#">Vue作品</a></li>
+          <li><a href="#">聯絡我們</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3">
+        <h4>聯絡我們</h4>
+        <p>
+          高雄市鳳山區八德南路588號<br>
+          電話:(02)551-9468<br>
+          <span class="footer-email">
+            <span class="email-label">e-mail:</span>
+            <a href="mailto:abcd1999887@gmail.com">abcd1999887@gmail.com</a>
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

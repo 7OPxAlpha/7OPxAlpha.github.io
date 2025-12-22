@@ -1,0 +1,368 @@
+/* =========================
+   HERO / INTRO
+========================= */
+#intro{
+  min-height: 75vh;
+  display: flex;
+  position: relative;
+  font-family: 'Noto Sans TC', sans-serif;
+
+  background-image:
+    linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.2) 40%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    url('../1207/img/12.12.09.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* 解法1：Hero 底部過渡到下一段底色 */
+#intro::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:140px;                 /* 想更柔就 180px */
+  pointer-events:none;
+  background: linear-gradient(
+    to bottom,
+    rgba(43,52,74,0) 0%,
+    rgba(43,52,74,0.65) 55%,
+    rgba(43,52,74,1) 100%
+  );
+}
+
+.hero-text{
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+}
+
+#intro p{
+  color: rgba(255,255,255,0.9);
+  font-weight: 400;
+  line-height: 1.8;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   NAVBAR (玻璃感)
+========================= */
+.navbar-glass{
+  padding: 16px 0;
+  background: rgba(10,10,12,.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.navbar-glass .navbar-brand,
+.navbar-glass .nav-link{
+  color: rgba(255,255,255,.88);
+}
+
+.navbar-glass .nav-link:hover,
+.navbar-glass .nav-link.active{
+  color: #fff;
+}
+
+.navbar-glass .dropdown-menu{
+  background: rgba(10,10,12,.92);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+
+.navbar-glass .dropdown-item{
+  color: rgba(255,255,255,.88);
+}
+.navbar-glass .dropdown-item:hover{
+  background: rgba(255,255,255,.12);
+}
+
+/* =========================
+   SECOND SECTION
+========================= */
+#second{
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+  font-family: 'Noto Sans TC', sans-serif;
+
+  /* 這是「保底色」：圖片還沒載入時至少不會白底 */
+  background-color:#2b344a;
+}
+
+/* 模糊背景層 */
+#second::before{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background: url("../1207/img/12.13.01.jpg") center/cover no-repeat;
+  filter: blur(18px);
+  transform: scale(1.08);
+  z-index: 0;
+  opacity: 0.75;
+}
+
+/* 暗色遮罩 */
+#second::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,12,0.35);
+  z-index: 0;
+}
+
+/* 解法2：second 頂部淡入（讓上下更絲滑） */
+#second .fade-top{
+  position:absolute;
+  left:0; right:0; top:0;
+  height:160px;
+  pointer-events:none;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(43,52,74,1) 0%,
+    rgba(43,52,74,0) 100%
+  );
+}
+
+/* 內容浮到背景上 */
+#second .container{
+  position: relative;
+  z-index: 2;
+}
+
+#second h3.text-center{
+  margin-top: 10px;
+  margin-bottom: 70px;
+}
+
+#second .title-chip{
+  display:inline-block;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: rgba(10,10,12,0.35);
+  border: 1px solid rgba(255,255,255,0.14);
+  color:#fff;
+  letter-spacing: .08em;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+}
+
+#second .text-card{
+  display: inline-block;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  line-height: 1.8;
+}
+
+#second .photo-frame{
+  padding: 18px;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.04)
+  );
+
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.45),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+#second .photo-frame img{
+  border-radius: 18px;
+  display: block;
+  width: 100%;
+}
+
+
+/* 文字內容卡片（玻璃霧面） */
+#second .info-card{
+  max-width: 860px;
+  margin: 36px auto 0;
+  padding: 26px 30px;
+
+  background: rgba(10,10,12,0.45);
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.12);
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 70px rgba(0,0,0,0.4);
+
+  color: rgba(255,255,255,0.92);
+}
+
+/* 小標（地點/分類） */
+#second .place-kicker{
+  font-size: 13px;
+  letter-spacing: .14em;
+  opacity: .8;
+  margin-bottom: 10px;
+}
+
+/* 主標題 */
+#second .place-title{
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+/* 英文名 */
+#second .place-en{
+  font-size: 0.8em;
+  opacity: .85;
+  margin-left: 6px;
+}
+
+/* 區塊標題 */
+#second .section-title{
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0 10px;
+  padding-left: 10px;
+  border-left: 3px solid rgba(255,255,255,0.35);
+}
+
+/* 清單整體可讀性 */
+#second .feature-list{
+  padding-left: 1.2rem;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+/* 每個項目間距 */
+#second .feature-list li{
+  margin-bottom: 12px;
+}
+
+/* 清單符號顏色別太亮 */
+#second .feature-list li::marker{
+  color: rgba(255,255,255,0.55);
+}
+
+/* footer */
+footer{
+  /* 底色 + 霧面玻璃疊層 */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+    #1F2428;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* 留白 & 版面 */
+  padding: 56px 0;
+  margin-top: 48px;
+
+  /* 字體顏色（不要用 whitesmoke） */
+  color: #B0B7BE;
+
+  /* 上緣分隔線：讓 footer 收尾更乾淨 */
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 控制 footer 內容寬度：讓比例變高級 */
+footer .container{
+  max-width: 1100px;
+}
+
+/* 標題 */
+footer h4{
+  color: #E5E7EB;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+/* 你的品牌句子 */
+/* ✅ 左欄品牌段落：改成「品牌區塊」的比例 */
+footer .footer-brand{
+  margin: 0;
+  max-width: 28ch;               /* 避免橫向太長 */
+  line-height: 1.75;
+  color: #DDE2E7;
+  font-size: 15px;
+}
+
+footer .footer-brand .brand-name{
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 22px;               /* 品牌名放大，但不誇張 */
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: #EAF0F6;
+}
+
+footer .footer-brand .brand-slogan{
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #AEB6BE;                /* slogan 淡一階 */
+}
+
+/* 網站地圖 ul */
+footer ul{
+  list-style: none;         /* 拿掉點點 */
+  padding: 0;
+  margin: 0;
+}
+
+footer li{
+  margin: 10px 0;
+}
+
+/* 連結 */
+footer a{
+  color: #8FBACB;
+  text-decoration: none;
+}
+
+footer a:hover{
+  color: #C7E3EF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* ✅ e-mail 不要被拆成 e- / mail */
+footer .footer-email{
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;           /* 關鍵：整組不換行 */
+}
+footer .footer-email .email-label{
+  color: #B0B7BE;
+}
+
+/* 讓三欄之間的距離更舒服（Bootstrap row 可吃 gap） */
+footer .row{
+  row-gap: 28px;
+}
+
+/* 小螢幕時，文字不要擠成一坨 */
+/* 手機 */
+@media (max-width: 768px){
+  footer{ padding: 40px 0; }
+  footer .footer-brand{ max-width: none; }
+  footer .footer-email{ white-space: normal; } /* 手機可正常換行避免溢出 */
+}
+
+
+
+
+
+
+
+
+
+
+
